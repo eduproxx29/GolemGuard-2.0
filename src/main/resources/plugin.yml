@@ -1,0 +1,6 @@
+name: GolemGuard
+version: 2.0
+main: com.eduproxx.golemguard.GolemGuard
+api-version: '1.21'
+author: EDUPROXX29
+description: Gólems persistentes con menú, depósito y botón de Modo Berserker, y Blacklist con cabezas.
