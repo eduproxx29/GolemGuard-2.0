@@ -127,7 +127,7 @@ public class GolemGuard extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+   @EventHandler
     public void onGolemBuild(CreatureSpawnEvent event) {
         if (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.BUILD_IRONGOLEM
                 && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.BUILD_SNOWMAN) {
@@ -135,18 +135,20 @@ public class GolemGuard extends JavaPlugin implements Listener {
         }
         if (!(event.getEntity() instanceof LivingEntity golem)) return;
 
-        // Buscar quién colocó la calabaza cerca
         UUID ownerId = null;
+        Location foundKey = null;
         Location spawnLoc = golem.getLocation();
-        Iterator> it = lastPumpkinPlacer.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<Location, UUID> entry = it.next();
+
+        for (Map.Entry<Location, UUID> entry : lastPumpkinPlacer.entrySet()) {
             if (entry.getKey().getWorld().equals(spawnLoc.getWorld())
                     && entry.getKey().distanceSquared(spawnLoc) <= 9.0) {
                 ownerId = entry.getValue();
-                it.remove();
+                foundKey = entry.getKey();
                 break;
             }
+        }
+        if (foundKey != null) {
+            lastPumpkinPlacer.remove(foundKey);
         }
         if (ownerId == null) return;
 
