@@ -1,5 +1,6 @@
 package com.eduproxx.golemguard;
 
+import java.util.Iterator;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
